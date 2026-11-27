@@ -38,3 +38,9 @@ El archivo `.gitignore` excluye todo el contenido de `datos/` salvo este README,
 | `wearable/mediciones/` (1.449 archivos) | 15.540.132 | 115,5 MB comprimidos |
 
 Las mediciones cubren del 16 de diciembre de 2007 al 14 de febrero de 2008 y todas las fechas del wearable están en UTC.
+
+## Muestra
+
+En la Entrega 2 decidimos trabajar con el extracto completo, es decir, los 61 días de mediciones y los 300 usuarios. Lo hicimos así porque cabe sin problema en una computadora y porque el manejo de las mediciones atrasadas solo se puede probar con varios días seguidos. Si se quiere hacer una prueba más corta, al inicio del notebook dejamos dos parámetros, `RECEPCION_DESDE` y `RECEPCION_HASTA`, que limitan las carpetas de `wearable/mediciones/` que se leen. Por ejemplo, con `"2007-12-16"` y `"2007-12-29"` se procesan solo las dos primeras semanas.
+
+Al ejecutarse, el notebook crea dentro de `datos/` las carpetas `silver/` y `gold/` con los datos limpios y las tablas de hechos en Parquet. Tampoco se versionan y se pueden borrar sin problema, porque se vuelven a generar en cada ejecución.

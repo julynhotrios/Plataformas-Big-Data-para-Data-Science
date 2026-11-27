@@ -1,0 +1,395 @@
+{
+  "entorno": {
+    "python": "3.12.10",
+    "duckdb": "2.0.1",
+    "pandas": "3.1.1",
+    "sistema": "Windows 11",
+    "hilos": 20,
+    "memoria_gb": 67.9
+  },
+  "bronze": {
+    "dias_recepcion": 61,
+    "primer_dia": "2007-12-16",
+    "ultimo_dia": "2008-02-14",
+    "archivos_mediciones": 1449,
+    "filas": {
+      "mediciones": 15540132,
+      "sesiones": 4840,
+      "relojes": 315,
+      "comidas": 22106,
+      "recetas": 522517
+    }
+  },
+  "silver": {
+    "conteos_mediciones": {
+      "leidas": 15540132,
+      "formato_fitband": 2024685,
+      "sin_clave_o_fecha": 0,
+      "unicas": 15194533,
+      "duplicadas": 345599,
+      "fc_vacia": 349931,
+      "fc_fuera_de_rango": 13,
+      "limpias": 15194533,
+      "sin_reloj_vigente": 0
+    },
+    "segundos_limpieza": 5.3,
+    "segundos_escritura": 3.0,
+    "particiones": 61,
+    "bytes_gz_mediciones": 115499872,
+    "bytes_parquet_mediciones": 79164012,
+    "filas_parquet_mediciones": 15194533
+  },
+  "reglas": [
+    {
+      "regla": "R1",
+      "tabla": "mediciones",
+      "descripcion": "Esquema único: nombres de FitBand 2 y hora en milisegundos",
+      "revisados": 15540132,
+      "afectados": 2024685,
+      "accion": "Se renombran y convierten",
+      "porcentaje": 13.03
+    },
+    {
+      "regla": "R2",
+      "tabla": "mediciones",
+      "descripcion": "Duplicados por reloj e instante de medición",
+      "revisados": 15540132,
+      "afectados": 345599,
+      "accion": "Se elimina la copia que llegó después",
+      "porcentaje": 2.22
+    },
+    {
+      "regla": "R3",
+      "tabla": "mediciones",
+      "descripcion": "Rango válido: frecuencia cardíaca entre 30 y 220",
+      "revisados": 15194533,
+      "afectados": 13,
+      "accion": "Se deja vacía",
+      "porcentaje": 0.0
+    },
+    {
+      "regla": "R4",
+      "tabla": "mediciones",
+      "descripcion": "Claves: reloj registrado y medición dentro de su vinculación",
+      "revisados": 15194533,
+      "afectados": 0,
+      "accion": "Se rechazan con motivo",
+      "porcentaje": 0.0
+    },
+    {
+      "regla": "R5",
+      "tabla": "sesiones",
+      "descripcion": "Duplicados por identificador de sesión",
+      "revisados": 4840,
+      "afectados": 48,
+      "accion": "Se elimina la copia",
+      "porcentaje": 0.99
+    },
+    {
+      "regla": "R6",
+      "tabla": "comidas",
+      "descripcion": "Claves: la receta debe existir en el catálogo",
+      "revisados": 22106,
+      "afectados": 48,
+      "accion": "Se rechazan con motivo",
+      "porcentaje": 0.22
+    },
+    {
+      "regla": "R7",
+      "tabla": "comidas",
+      "descripcion": "Comidas anteriores a la primera vinculación del reloj",
+      "revisados": 22058,
+      "afectados": 1164,
+      "accion": "Se conservan marcadas",
+      "porcentaje": 5.28
+    },
+    {
+      "regla": "R8",
+      "tabla": "recetas",
+      "descripcion": "Tipos: identificador decimal a entero y tiempos ISO 8601 a minutos",
+      "revisados": 522517,
+      "afectados": 522517,
+      "accion": "Se convierten",
+      "porcentaje": 100.0
+    },
+    {
+      "regla": "R9",
+      "tabla": "recetas",
+      "descripcion": "Rango válido: calorías por porción entre 0 y 3000",
+      "revisados": 522517,
+      "afectados": 10733,
+      "accion": "Se marcan y no se recomiendan",
+      "porcentaje": 2.05
+    }
+  ],
+  "gold": {
+    "filas": {
+      "hechos_actividad_diaria": 16330,
+      "hechos_comida": 22058,
+      "dim_fecha": 61,
+      "dim_usuario": 300,
+      "dim_reloj": 315,
+      "dim_receta": 522517
+    },
+    "bytes": 19031005,
+    "pares_usuario_dia": 16330
+  },
+  "a1": {
+    "fecha": "2008-02-13",
+    "usuarios_con_recomendacion": 300,
+    "filas": 3000,
+    "gasto_minimo": 961,
+    "gasto_mediano": 1724,
+    "gasto_maximo": 2491
+  },
+  "a2": {
+    "usuario_dias": 16330,
+    "con_comidas": 11222,
+    "gasto_mediano": 1702,
+    "registrado_mediano": 586,
+    "balance_mediano": 1040,
+    "registrado_con_sesion": 832,
+    "registrado_sin_sesion": 777
+  },
+  "a3": {
+    "filas_resultado": 122,
+    "por_modelo": [
+      {
+        "modelo": "FitBand 2",
+        "mediciones": 1975151,
+        "pct_disponible_06h": 75.2,
+        "atraso_mediano_min": 447.0,
+        "atraso_p90_min": 1581.0,
+        "atraso_maximo_dias": 4.49
+      },
+      {
+        "modelo": "Pulso S",
+        "mediciones": 13219382,
+        "pct_disponible_06h": 97.6,
+        "atraso_mediano_min": 68.0,
+        "atraso_p90_min": 258.0,
+        "atraso_maximo_dias": 2.42
+      }
+    ],
+    "pct_disponible_06h": 94.6,
+    "atraso_maximo_dias": 4.49,
+    "atraso_mediano_min": 80.0
+  },
+  "medicion": {
+    "consulta": "A3",
+    "semana": [
+      "2008-01-07",
+      "2008-01-13"
+    ],
+    "repeticiones": 5,
+    "casos": [
+      {
+        "caso": "CSV, todo el periodo",
+        "filas_resultado": 122,
+        "MB_leidos": 1554.3,
+        "primera_ms": 685.3,
+        "mediana_ms": 682.7,
+        "minimo_ms": 665.6
+      },
+      {
+        "caso": "Parquet, todo el periodo",
+        "filas_resultado": 122,
+        "MB_leidos": 29.8,
+        "primera_ms": 281.7,
+        "mediana_ms": 269.3,
+        "minimo_ms": 265.3
+      },
+      {
+        "caso": "CSV, una semana",
+        "filas_resultado": 14,
+        "MB_leidos": 1554.3,
+        "primera_ms": 453.7,
+        "mediana_ms": 481.5,
+        "minimo_ms": 468.6
+      },
+      {
+        "caso": "Parquet, una semana",
+        "filas_resultado": 14,
+        "MB_leidos": 3.5,
+        "primera_ms": 56.6,
+        "mediana_ms": 57.2,
+        "minimo_ms": 56.5
+      }
+    ],
+    "tamanos_mb": {
+      "JSON comprimido original (bronze)": 115.5,
+      "CSV de mediciones limpias": 1554.3,
+      "Parquet particionado (silver)": 79.2,
+      "Parquet, solo las columnas de A3": 29.8,
+      "Parquet, columnas de A3 en una semana": 3.5
+    },
+    "columnas_parquet": [
+      {
+        "columna": "ts_medicion",
+        "MB_comprimidos": 27.7,
+        "MB_sin_comprimir": 38.1
+      },
+      {
+        "columna": "calorias",
+        "MB_comprimidos": 17.8,
+        "MB_sin_comprimir": 19.0
+      },
+      {
+        "columna": "frecuencia_cardiaca",
+        "MB_comprimidos": 15.7,
+        "MB_sin_comprimir": 16.8
+      },
+      {
+        "columna": "pasos",
+        "MB_comprimidos": 12.3,
+        "MB_sin_comprimir": 14.3
+      },
+      {
+        "columna": "ts_recepcion",
+        "MB_comprimidos": 2.0,
+        "MB_sin_comprimir": 3.8
+      },
+      {
+        "columna": "author_id",
+        "MB_comprimidos": 0.2,
+        "MB_sin_comprimir": 0.2
+      },
+      {
+        "columna": "device_id",
+        "MB_comprimidos": 0.1,
+        "MB_sin_comprimir": 0.3
+      },
+      {
+        "columna": "fecha_local",
+        "MB_comprimidos": 0.1,
+        "MB_sin_comprimir": 0.1
+      },
+      {
+        "columna": "modelo",
+        "MB_comprimidos": 0.0,
+        "MB_sin_comprimir": 0.0
+      }
+    ],
+    "segundos_exportar_csv": 1.0
+  },
+  "incremental": {
+    "fecha_seguida": "2008-01-10",
+    "dias_reproceso": 5,
+    "filas_carga_completa": 257504,
+    "corridas": [
+      {
+        "corrida_del_dia": "2008-01-10",
+        "filas_en_la_particion": 217828,
+        "archivos": 1,
+        "porcentaje_del_total": 84.59
+      },
+      {
+        "corrida_del_dia": "2008-01-11",
+        "filas_en_la_particion": 253029,
+        "archivos": 1,
+        "porcentaje_del_total": 98.26
+      },
+      {
+        "corrida_del_dia": "2008-01-12",
+        "filas_en_la_particion": 257122,
+        "archivos": 1,
+        "porcentaje_del_total": 99.85
+      },
+      {
+        "corrida_del_dia": "2008-01-13",
+        "filas_en_la_particion": 257396,
+        "archivos": 1,
+        "porcentaje_del_total": 99.96
+      },
+      {
+        "corrida_del_dia": "2008-01-14",
+        "filas_en_la_particion": 257504,
+        "archivos": 1,
+        "porcentaje_del_total": 100.0
+      },
+      {
+        "corrida_del_dia": "2008-01-15",
+        "filas_en_la_particion": 257504,
+        "archivos": 1,
+        "porcentaje_del_total": 100.0
+      },
+      {
+        "corrida_del_dia": "2008-01-15 (repetida)",
+        "filas_en_la_particion": 257504,
+        "archivos": 1,
+        "porcentaje_del_total": 100.0
+      }
+    ]
+  },
+  "escala": {
+    "usuarios_hoy": 300,
+    "usuarios_foodcom": 271907,
+    "dias": 61,
+    "filas_por_usuario_dia": 849.2,
+    "bytes_por_fila": {
+      "JSON": 144.2,
+      "JSON comprimido": 7.4,
+      "Parquet": 5.2
+    },
+    "bytes_json_total": 2240937878,
+    "segundos_pipeline_mediciones": 8.3,
+    "filas_por_segundo": 1877794,
+    "memoria_pico_mb": 4343,
+    "prueba_memoria": {
+      "limite": "2GB",
+      "termino": true,
+      "filas_limpias": 15194533,
+      "segundos": 8.0,
+      "segundos_sin_limite": 5.3
+    },
+    "escenarios": [
+      {
+        "escenario": "Usuarios actuales",
+        "usuarios": 300,
+        "millones_filas_dia": 0.255,
+        "GB_JSON_dia": 0.037,
+        "GB_bronze_comprimido_dia": 0.002,
+        "GB_Parquet_dia": 0.001,
+        "miles_millones_filas_1_anio": 0.093,
+        "miles_millones_filas_3_anios": 0.279,
+        "TB_guardados_1_anio": 0.001,
+        "TB_guardados_3_anios": 0.004,
+        "millones_filas_por_corrida": 1.529,
+        "minutos_por_corrida_a_este_ritmo": 0.014
+      },
+      {
+        "escenario": "Todos los usuarios de Food.com",
+        "usuarios": 271907,
+        "millones_filas_dia": 230.9,
+        "GB_JSON_dia": 33.297,
+        "GB_bronze_comprimido_dia": 1.716,
+        "GB_Parquet_dia": 1.203,
+        "miles_millones_filas_1_anio": 84.279,
+        "miles_millones_filas_3_anios": 252.836,
+        "TB_guardados_1_anio": 1.065,
+        "TB_guardados_3_anios": 3.196,
+        "millones_filas_por_corrida": 1385.4,
+        "minutos_por_corrida_a_este_ritmo": 12.296
+      },
+      {
+        "escenario": "Food.com x 100",
+        "usuarios": 27190700,
+        "millones_filas_dia": 23090.004,
+        "GB_JSON_dia": 3329.654,
+        "GB_bronze_comprimido_dia": 171.613,
+        "GB_Parquet_dia": 120.3,
+        "miles_millones_filas_1_anio": 8427.851,
+        "miles_millones_filas_3_anios": 25283.554,
+        "TB_guardados_1_anio": 106.548,
+        "TB_guardados_3_anios": 319.645,
+        "millones_filas_por_corrida": 138540.022,
+        "minutos_por_corrida_a_este_ritmo": 1229.634
+      }
+    ]
+  },
+  "segundos_totales": 45.9,
+  "tamanos_mb": {
+    "silver": 98.7,
+    "gold": 19.0
+  }
+}
