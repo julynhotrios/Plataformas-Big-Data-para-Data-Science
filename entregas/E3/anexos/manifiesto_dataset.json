@@ -1,0 +1,71 @@
+{
+  "tabla": "tabla_modelamiento",
+  "ubicacion": "datos/gold/tabla_modelamiento/corte=2008-02-14/tabla_modelamiento.parquet",
+  "unidad_de_observacion": "usuario y dia local",
+  "objetivo": "kcal_objetivo: gasto del usuario en el dia, sumado desde hechos_actividad_diaria",
+  "fecha_corte_datos": "2008-02-14",
+  "ultima_recepcion_incluida": "2008-02-14 13:53:51",
+  "recepcion_desde": "2007-12-16",
+  "recepcion_hasta": "2008-02-14",
+  "parametros": {
+    "hora_corte_utc": 9,
+    "dias_madurez": 6,
+    "dias_historia": 7,
+    "dias_prueba": 14,
+    "dias_reproceso": 5,
+    "fc_minima": 30,
+    "fc_maxima": 220,
+    "kcal_porcion_maxima": 3000
+  },
+  "variables": [
+    "kcal_ayer",
+    "minutos_ayer",
+    "kcal_media_3d",
+    "kcal_media_7d",
+    "pasos_media_7d",
+    "minutos_sesion_7d",
+    "kcal_promedio_cerrado",
+    "kcal_comidas_7d",
+    "es_fin_de_semana",
+    "es_fitband"
+  ],
+  "particiones": [
+    {
+      "particion": "entrenamiento",
+      "filas": 7399,
+      "usuarios": 297,
+      "desde": "2007-12-23",
+      "hasta": "2008-01-20"
+    },
+    {
+      "particion": "separacion",
+      "filas": 1448,
+      "usuarios": 300,
+      "desde": "2008-01-21",
+      "hasta": "2008-01-25"
+    },
+    {
+      "particion": "prueba",
+      "filas": 4023,
+      "usuarios": 300,
+      "desde": "2008-01-26",
+      "hasta": "2008-02-08"
+    }
+  ],
+  "filas": 12870,
+  "sha256": "5836ef1a67f009bcb3dadb7442f4de9d5cf93960e39b3301dc607eb7fdd2b398",
+  "evaluacion": {
+    "estimacion_elegida": "promedio_dias_cerrados_v1",
+    "error_absoluto_medio_prueba": 136.2,
+    "modelo_de_comparacion": "regresion lineal con las diez variables",
+    "error_absoluto_medio_prueba_modelo": 139.2
+  },
+  "versiones": {
+    "python": "3.12.10",
+    "duckdb": "2.0.1",
+    "pandas": "3.1.1",
+    "sistema": "Windows 11",
+    "hilos": 20,
+    "memoria_gb": 67.9
+  }
+}

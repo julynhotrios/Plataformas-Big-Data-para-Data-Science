@@ -1,6 +1,6 @@
 [project]
 name = "recetas-gasto-energetico"
-version = "0.2.0"
+version = "0.3.0"
 description = "Proyecto INF3862: plataforma de datos para recetas y wearables"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -12,6 +12,7 @@ dependencies = [
     "duckdb>=1.1",
     "pandas>=2.2",
     "psutil>=5.9",
+    "scikit-learn>=1.5",
     "jupyterlab>=4.2",
     "nbconvert>=7.16",
     "ipykernel>=6.29",

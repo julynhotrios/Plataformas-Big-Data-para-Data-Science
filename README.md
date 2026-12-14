@@ -14,7 +14,7 @@ Una aplicación de recetas construida sobre el catálogo de Food.com integra rel
 |---|---|---|---|
 | E1: Diseño de datos | Objetivo, fuentes, modelo operacional y analítico, consultas y arquitectura inicial | [entregas/E1/informe.pdf](entregas/E1/informe.pdf) y [anexos](entregas/E1/anexos/) | Entregada |
 | E2: Ingesta y procesamiento | Pipeline mínimo sobre datos reales, calidad, formatos y análisis de escala | [entregas/E2/informe.pdf](entregas/E2/informe.pdf), [notebook](entregas/E2/src/pipeline.ipynb) y [anexos](entregas/E2/anexos/) | Entregada |
-| E3: Datos para ML y arquitectura final | Dataset de modelamiento, arquitectura con plataformas concretas y operación | `entregas/E3/` | Vence el 14 de diciembre de 2026 |
+| E3: Datos para ML y arquitectura final | Dataset de modelamiento, arquitectura con plataformas concretas y operación | [entregas/E3/informe.pdf](entregas/E3/informe.pdf), [notebook](entregas/E3/src/pipeline.ipynb) y [anexos](entregas/E3/anexos/) | Entregada |
 
 El registro de decisiones del proyecto está en [decisiones.md](decisiones.md) y se actualiza en cada entrega.
 
@@ -38,6 +38,14 @@ entregas/
     anexos/
       resultados.json    cifras de la corrida que cita el informe
       dag_pipeline.svg   diagrama del DAG de la corrida diaria
+  E3/
+    informe.pdf          informe final
+    src/
+      pipeline.ipynb     notebook de la E2 más la tabla de modelamiento y el modelo base
+    anexos/
+      resultados.json            cifras de la ejecución que cita el informe
+      manifiesto_dataset.json    versión de la tabla de modelamiento
+      arquitectura_final.svg     diagrama de la arquitectura final
 ```
 
 ## Datos
@@ -46,7 +54,7 @@ Los datos no forman parte del repositorio. Las instrucciones para descargarlos d
 
 ## Cómo reproducir el trabajo
 
-La Entrega 1 es de diseño, así que no tiene código que ejecutar. En la Entrega 2 implementamos el pipeline en el notebook `entregas/E2/src/pipeline.ipynb`, que usa Python 3.12 y las dependencias que dejamos fijadas en `pyproject.toml` y `uv.lock`. Para reproducirlo hay que seguir estos pasos:
+La Entrega 1 es de diseño, así que no tiene código que ejecutar. En la Entrega 2 implementamos el pipeline en un notebook, y en la Entrega 3 seguimos trabajando sobre ese mismo notebook. La versión final está en `entregas/E3/src/pipeline.ipynb` y contiene todo el pipeline de la E2 más la tabla de modelamiento y el modelo base, de modo que basta con ejecutar ese para reproducir el proyecto completo. El notebook de la E2 lo dejamos en `entregas/E2/src/` tal como lo entregamos. Los dos usan Python 3.12 y las dependencias que dejamos fijadas en `pyproject.toml` y `uv.lock`. Para reproducirlos hay que seguir estos pasos:
 
 1. Dejar los datos en la carpeta `datos/`, como explicamos en [datos/README.md](datos/README.md).
 2. Preparar el entorno desde la raíz del repositorio:
@@ -58,9 +66,9 @@ La Entrega 1 es de diseño, así que no tiene código que ejecutar. En la Entreg
 3. Ejecutar el notebook completo:
 
    ```
-   uv run jupyter nbconvert --to notebook --execute --inplace entregas/E2/src/pipeline.ipynb
+   uv run jupyter nbconvert --to notebook --execute --inplace entregas/E3/src/pipeline.ipynb
    ```
 
-   Si se prefiere, también se puede abrir con `uv run jupyter lab` y ejecutar las celdas en orden.
+   Para ejecutar el de la E2 se usa el mismo comando con `entregas/E2/src/pipeline.ipynb`. Si se prefiere, también se pueden abrir con `uv run jupyter lab` y ejecutar las celdas en orden.
 
-Al ejecutarse, el notebook crea las carpetas `datos/silver/` y `datos/gold/` con los datos limpios y las tablas de análisis. Esas carpetas no se versionan, porque se vuelven a generar en cada ejecución. También guarda en `entregas/E2/anexos/resultados.json` las cifras que citamos en el informe. En nuestra computadora tarda menos de un minuto. Los tiempos cambian un poco entre una ejecución y otra, así que al volver a ejecutarlo algunos números pueden diferir levemente de los del informe.
+Al ejecutarse, el notebook crea las carpetas `datos/silver/` y `datos/gold/` con los datos limpios, las tablas de análisis y la tabla de modelamiento. Esas carpetas no se versionan, porque se vuelven a generar en cada ejecución. También guarda en la carpeta `anexos/` de cada entrega las cifras que citamos en el informe y, en la E3, el manifiesto con la versión del dataset. En nuestra computadora tarda menos de un minuto. Los tiempos cambian un poco entre una ejecución y otra, así que algunos números de rendimiento pueden diferir levemente de los del informe de la E2. La tabla de modelamiento y los resultados del modelo, en cambio, deben salir idénticos. El notebook lo comprueba al final, comparando la huella del contenido con la del manifiesto que está guardado en el repositorio.
